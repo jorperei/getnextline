@@ -6,7 +6,7 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 16:37:05 by jorperei          #+#    #+#             */
-/*   Updated: 2026/11/30 21:00:05 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/01 18:00:44 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,15 +31,17 @@ static char	*ft_readline(int fd, char *stash)
 			return (NULL);
 		}
 		if (check == 0)
-			break;
+			break ;
 		temp[check] = '\0';
 		stash = ft_strjoin(stash, temp);
+		if (!stash)
+			return (NULL);
 	}
 	free(temp);
 	return (stash);
 }
 
-static char *ft_oneline(char *line)
+static char	*ft_oneline(char *line)
 {
 	int		i;
 	char	*oneline;
@@ -48,6 +50,8 @@ static char *ft_oneline(char *line)
 	while (line[i] != '\n' && line[i] != '\0')
 		i++;
 	oneline = ft_substr(line, 0, (i + 1));
+	if (!oneline)
+		return (NULL);
 	return (oneline);
 }
 
@@ -66,8 +70,10 @@ char	*ft_rest(char *stash)
 	{
 		len = ft_slen(stash);
 		rest = ft_substr(stash, (i + 1), ((len - i) - 1));
+		if (!rest)
+			return (NULL);
 		free (stash);
-		return(rest);
+		return (rest);
 	}
 	else
 	{
@@ -96,7 +102,7 @@ char	*get_next_line(int fd)
 	stash = ft_rest(stash);
 	return (line);
 }
-
+/*
 int	main(void)
 {
 	int		fd;
@@ -112,4 +118,4 @@ int	main(void)
 	}
 	close(fd);
 	return (0);
-}
+}*/

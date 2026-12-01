@@ -6,7 +6,7 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 17:10:35 by jorperei          #+#    #+#             */
-/*   Updated: 2026/11/30 21:02:24 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/01 18:20:31 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,7 @@ void						*ft_calloc(size_t n, size_t size);
 unsigned int				ft_slen(char const *s);
 char						*ft_strjoin(char *s1, char const *s2);
 unsigned int				ft_findsep(char *s);
-char						*ft_substr(char const *s, unsigned int start, size_t len);
+char						*ft_substr(char const *s,
+								unsigned int start, size_t len);
 
 #endif
