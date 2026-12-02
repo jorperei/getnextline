@@ -6,7 +6,7 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 17:50:06 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/01 18:21:46 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/02 16:35:27 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,11 +91,8 @@ char	*get_next_line(int fd)
 		return (NULL);
 	stash[fd] = ft_readline(fd, stash[fd]);
 	if (!stash[fd])
-		return (NULL);
-	if (stash[fd] == NULL)
 	{
-		free(stash[fd]);
-		stash[fd] = NULL;
+		free (stash[fd]);
 		return (NULL);
 	}
 	line = ft_oneline(stash[fd]);

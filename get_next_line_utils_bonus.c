@@ -6,11 +6,11 @@
 /*   By: jorperei <jorperei@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 17:48:24 by jorperei          #+#    #+#             */
-/*   Updated: 2026/12/01 18:14:55 by jorperei         ###   ########.fr       */
+/*   Updated: 2026/12/02 16:34:24 by jorperei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
+#include "get_next_line_bonus.h"
 
 unsigned int	ft_slen(char const *s)
 {

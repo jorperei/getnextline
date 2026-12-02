@@ -17,33 +17,31 @@ The **bonus** part lets the function read from **several file descriptors at the
 
 Prototype:
 
-    char *get_next_line(int fd);
+	char *get_next_line(int fd);
 
 Compile with your own `main.c` (the buffer size can be changed with `-D BUFFER_SIZE=n`):
 
-    cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 get_next_line.c get_next_line_utils.c main.c
+	cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 get_next_line.c get_next_line_utils.c main.c
 
 Bonus:
 
-    cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 get_next_line_bonus.c get_next_line_utils_bonus.c main.c
+	cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 get_next_line_bonus.c get_next_line_utils_bonus.c main.c
 
 Example `main.c`:
 
-    #include "get_next_line.h"
-
-    int main(void)
-    {
-        int   fd = open("test.txt", O_RDONLY);
-        char *line;
-
-        while ((line = get_next_line(fd)))
-        {
-            printf("%s", line);
-            free(line);
-        }
-        close(fd);
-        return (0);
-    }
+	#include "get_next_line.h"	
+	int main(void)
+	{
+		int   fd = open("test.txt", O_RDONLY);
+		char *line;	
+		while ((line = get_next_line(fd)))
+		{
+		    printf("%s", line);
+		    free(line);
+		}
+		close(fd);
+		return (0);
+	}
 
 Each returned line is allocated with `malloc`, so it must be freed by the caller.
 
